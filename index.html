@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TotalIT Solutions Limited | Managed IT Services Manchester</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a3a6b;
+    --mid: #2563a8;
+    --accent: #3b82f6;
+    --sky: #93c5fd;
+    --steel: #94a3b8;
+    --light: #e2e8f0;
+    --white: #f8fafc;
+    --grey-bg: #f1f5f9;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--navy); overflow-x: hidden; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 72px;
+    background: rgba(10,22,40,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(59,130,246,0.2);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--white); letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--steel); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--accent); color: #fff !important; padding: 0.5rem 1.25rem; border-radius: 6px; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--mid) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 72px 5% 0;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(37,99,168,0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,168,0.12) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute; bottom: -200px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(26,58,107,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 720px; animation: fadeUp 0.9s ease both; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3);
+    color: var(--sky); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; color: #4ade80; }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; color: var(--white); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { font-size: 1.1rem; color: var(--steel); line-height: 1.7; max-width: 560px; margin-bottom: 2rem; font-weight: 300; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: #fff; padding: 0.85rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: background 0.2s, transform 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .btn-primary:hover { background: #2563eb; transform: translateY(-2px); }
+  .btn-outline { border: 1.5px solid rgba(148,163,184,0.4); color: var(--light); padding: 0.85rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: border-color 0.2s, color 0.2s; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(148,163,184,0.15); }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--white); }
+  .stat-label { font-size: 0.82rem; color: var(--steel); margin-top: 0.2rem; }
+
+  /* ─── SECTIONS SHARED ─── */
+  section { padding: 6rem 5%; }
+  .section-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 1rem; }
+  .section-intro { font-size: 1.05rem; color: #64748b; line-height: 1.75; max-width: 600px; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--grey-bg); }
+  .services-header { margin-bottom: 3rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .service-card {
+    background: var(--white); border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 2rem; transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .service-card:hover { box-shadow: 0 12px 40px rgba(37,99,168,0.12); border-color: var(--accent); transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { width: 48px; height: 48px; background: rgba(59,130,246,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; font-size: 1.4rem; }
+  .service-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.6rem; }
+  .service-card p { font-size: 0.9rem; color: #64748b; line-height: 1.65; }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--white); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    border-radius: 16px; padding: 3rem; position: relative; overflow: hidden; min-height: 380px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .about-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(59,130,246,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .about-since { position: absolute; top: 2rem; left: 2rem; }
+  .since-year { font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800; color: rgba(255,255,255,0.08); line-height: 1; }
+  .since-label { font-size: 0.8rem; color: var(--sky); letter-spacing: 0.1em; text-transform: uppercase; }
+  .about-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; position: relative; z-index: 1; }
+  .chip { background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.3); color: var(--sky); font-size: 0.8rem; padding: 0.35rem 0.85rem; border-radius: 20px; }
+  .about-text h2 { margin-bottom: 1rem; }
+  .about-text p { color: #475569; line-height: 1.8; margin-bottom: 1rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .timeline { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .timeline-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 5px; }
+  .tl-content strong { font-weight: 600; color: var(--navy); font-size: 0.9rem; }
+  .tl-content span { color: #64748b; font-size: 0.85rem; margin-left: 0.5rem; }
+
+  /* ─── WHY US ─── */
+  #why { background: var(--navy); padding: 5rem 5%; }
+  #why h2 { color: var(--white); }
+  #why .section-label { color: var(--sky); }
+  #why .section-intro { color: var(--steel); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .why-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.75rem; }
+  .why-card h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .why-card p { font-size: 0.88rem; color: var(--steel); line-height: 1.65; }
+  .why-num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: rgba(59,130,246,0.25); margin-bottom: 0.5rem; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--grey-bg); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info h2 { margin-bottom: 1rem; }
+  .contact-info p { color: #475569; line-height: 1.8; margin-bottom: 2rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
+  .c-item { display: flex; align-items: center; gap: 1rem; }
+  .c-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .c-text strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--steel); margin-bottom: 0.15rem; }
+  .c-text a, .c-text span { color: var(--navy); font-weight: 500; text-decoration: none; font-size: 0.95rem; }
+  .c-text a:hover { color: var(--accent); }
+  .contact-form { background: var(--white); border: 1px solid #e2e8f0; border-radius: 16px; padding: 2.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--navy); margin-bottom: 0.4rem; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #e2e8f0; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--navy);
+    background: var(--white); transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit { width: 100%; background: var(--accent); color: #fff; border: none; padding: 0.9rem; border-radius: 8px; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s; letter-spacing: 0.02em; }
+  .form-submit:hover { background: #2563eb; }
+
+  /* ─── FOOTER ─── */
+  footer { background: var(--navy); color: var(--steel); padding: 3rem 5% 2rem; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 1.5rem; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--white); }
+  .footer-logo span { color: var(--accent); }
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-links a { color: var(--steel); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 0.82rem; text-align: center; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy); padding: 1.5rem 5%; gap: 1rem; border-bottom: 1px solid rgba(59,130,246,0.2); }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Total<span>IT</span> Solutions</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Serving Manchester &amp; Beyond</div>
+    <h1>Total IT Support.<br/><em>Zero Compromise.</em></h1>
+    <p class="hero-sub">From managed IT support to cybersecurity and cloud solutions — TotalIT Solutions Limited delivers enterprise-grade technology services to businesses across Manchester and the UK.</p>
+    <div class="hero-actions">
+      <a href="tel:07856475851" class="btn-primary">📞 Call Us Now</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years in IT</div>
+      </div>
+      <div>
+        <div class="stat-num">2022</div>
+        <div class="stat-label">UK Operations Since</div>
+      </div>
+      <div>
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Core Services</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-in">
+    <div class="section-label">What We Do</div>
+    <h2>Comprehensive IT Services</h2>
+    <p class="section-intro">We cover every aspect of your technology needs, so you can focus on running your business.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">🖥️</div>
+      <h3>IT Support</h3>
+      <p>Responsive, reliable technical support for your business. We diagnose and resolve issues quickly to keep your operations running smoothly with minimal downtime.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🔒</div>
+      <h3>Cybersecurity</h3>
+      <p>Proactive protection against evolving cyber threats. We safeguard your data, networks, and systems with industry-leading security strategies and monitoring.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">☁️</div>
+      <h3>Cloud Solutions</h3>
+      <p>Seamless migration and management of cloud platforms including Microsoft 365, Azure, and Google Workspace to enhance flexibility and collaboration.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🌐</div>
+      <h3>Networking</h3>
+      <p>Design, installation, and management of secure, high-performance networks — from office LANs to multi-site enterprise connectivity and VPN solutions.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🔧</div>
+      <h3>Hardware Repair</h3>
+      <p>Expert repair and maintenance for laptops, desktops, servers, and peripherals. We get your hardware back in action quickly and cost-effectively.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">⚙️</div>
+      <h3>Managed IT</h3>
+      <p>Fully managed IT services giving you a dedicated technology partner. Predictable monthly costs, proactive monitoring, and strategic IT planning included.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">📋</div>
+      <h3>IT Project Management</h3>
+      <p>End-to-end management of technology projects — from infrastructure upgrades to system migrations — delivered on time, on budget, and to specification.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">📦</div>
+      <h3>IT Asset Management &amp; Auditing</h3>
+      <p>Complete visibility of your IT assets. We track, manage, and audit hardware and software to reduce waste, ensure compliance, and optimise your IT spend.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🛡️</div>
+      <h3>Information Security Auditing</h3>
+      <p>Thorough security audits and assessments to identify vulnerabilities, ensure regulatory compliance (GDPR, ISO 27001), and strengthen your security posture.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual fade-in">
+      <div class="about-since">
+        <div class="since-year">2010</div>
+        <div class="since-label">IT Career Began</div>
+      </div>
+      <div class="about-chips">
+        <span class="chip">Manchester Based</span>
+        <span class="chip">UK Since 2022</span>
+        <span class="chip">15+ Yrs Experience</span>
+        <span class="chip">Trusted Partner</span>
+      </div>
+    </div>
+    <div class="about-text fade-in">
+      <div class="section-label">About Us</div>
+      <h2>Experienced IT Professionals You Can Trust</h2>
+      <p>TotalIT Solutions Limited is a Manchester-based IT services company founded by a seasoned IT professional with over 15 years of hands-on industry experience — a career that began in Nigeria and has continued to grow here in the UK.</p>
+      <p>We understand that every business is unique. Whether you're a growing SME or an established organisation, we tailor our services to meet your exact requirements — delivering measurable results and long-term value.</p>
+      <p>Based in Wythenshawe, Manchester, we serve clients locally and nationwide, bringing deep technical expertise and a commitment to excellence in everything we do.</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content"><strong>IT Career Begins</strong><span>2010 — over a decade of professional IT experience</span></div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content"><strong>TotalIT Solutions UK Launched</strong><span>November 2022 — Wythenshawe, Manchester</span></div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content"><strong>Growing Across the UK</strong><span>Serving businesses nationwide</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="fade-in">
+    <div class="section-label">Why Choose Us</div>
+    <h2>The TotalIT Difference</h2>
+    <p class="section-intro">We don't just fix problems — we partner with you to build a resilient, future-ready technology foundation.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-in">
+      <div class="why-num">01</div>
+      <h4>Proven Experience</h4>
+      <p>Over 15 years serving businesses across two continents gives us the depth and perspective to handle any IT challenge.</p>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">02</div>
+      <h4>Rapid Response</h4>
+      <p>We understand that downtime costs money. Our team responds quickly and resolves issues efficiently, minimising business disruption.</p>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">03</div>
+      <h4>Transparent Pricing</h4>
+      <p>No hidden fees or surprise bills. We offer clear, competitive pricing with predictable costs so you can budget with confidence.</p>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">04</div>
+      <h4>Security-First Approach</h4>
+      <p>Cybersecurity is embedded in everything we do. Your data and systems are protected at every level, at all times.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info fade-in">
+      <div class="section-label">Get In Touch</div>
+      <h2>Let's Talk About Your IT Needs</h2>
+      <p>Ready to transform your IT? Call us today for a free consultation, or fill in the form and we'll get back to you promptly.</p>
+      <div class="contact-details">
+        <div class="c-item">
+          <div class="c-icon">📞</div>
+          <div class="c-text">
+            <strong>Phone</strong>
+            <a href="tel:07856475851">07856 475 851</a>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">✉️</div>
+          <div class="c-text">
+            <strong>Email</strong>
+            <a href="mailto:info@totalitsolutions.zohomail.com">info@totalitsolutions.zohomail.com</a>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div class="c-text">
+            <strong>Location</strong>
+            <span>Wythenshawe, Manchester, UK</span>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">🕒</div>
+          <div class="c-text">
+            <strong>Hours</strong>
+            <span>Mon–Fri: 9:00am – 5:30pm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fade-in">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1.5rem;font-size:1.2rem;">Send Us a Message</h3>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@company.com"/></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="07700 000 000"/></div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>IT Support</option>
+          <option>Cybersecurity</option>
+          <option>Cloud Solutions</option>
+          <option>Networking</option>
+          <option>Hardware Repair</option>
+          <option>Managed IT</option>
+          <option>IT Project Management</option>
+          <option>IT Asset Management &amp; Auditing</option>
+          <option>Information Security Auditing</option>
+          <option>Other / General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your IT requirements..."></textarea></div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Total<span>IT</span> Solutions Limited</div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2025 TotalIT Solutions Limited. All rights reserved. Registered in England & Wales. Wythenshawe, Manchester.</p>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth nav link close on mobile
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Form submit placeholder
+  document.querySelector('.form-submit').addEventListener('click', () => {
+    alert('Thank you for your message! We will be in touch shortly.\n\nFor urgent enquiries, please call us on 07856 475 851.');
+  });
+</script>
+</body>
+</html>
